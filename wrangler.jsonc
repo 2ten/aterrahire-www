@@ -1,0 +1,16 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "aterrahire-www",
+	"compatibility_date": "2026-06-01",
+	// Static-only site: no Worker script. Wrangler serves files from ./public
+	// directly. SPA fallback is off — this is a single landing page, hitting
+	// /something-else should 404, not silently rewrite to index.html.
+	"assets": {
+		"directory": "./public",
+		"not_found_handling": "404-page"
+	}
+	// Routes added via the Cloudflare dashboard after first deploy:
+	//   www.aterrahire.com/*    (most specific — beats the platform's *.aterrahire.com)
+	//   aterrahire.com/*        (apex — either route here, or use a CF Redirect Rule
+	//                            to send apex → www)
+}
